@@ -55,7 +55,6 @@ def add_student(request):
             last_name=request.POST.get('last_name'),
             email=request.POST.get('email'),
             gender=request.POST.get('gender'),
-            password=request.POST.get('password'),
             profile_picture=request.FILES.get('profile_picture'),
             address=request.POST.get('address'),
             course_id=request.POST.get('course')

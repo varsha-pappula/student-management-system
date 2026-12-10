@@ -22,7 +22,7 @@ class Student(models.Model):
     last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
     gender = models.CharField(max_length=10, choices=GENDER_CHOICES)
-    password = models.CharField(max_length=128)
+    
 
     profile_picture = models.ImageField(
         upload_to='students/',
