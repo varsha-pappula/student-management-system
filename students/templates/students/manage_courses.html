@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Courses</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h3>SMS Portal</h3>
+    <p>MAIN MENU</p>
+
+    <a href="/">Dashboard</a>
+    <a href="/students/">Students</a>
+    <a href="/add-student/">Add Student</a>
+    <a href="/courses/">Manage Courses</a>
+    <a href="#">Attendance</a>
+</div>
+
+<div class="main-content">
+
+    <h2>Manage Courses</h2>
+    <p>Add and manage available courses</p>
+
+    <div class="form-container">
+
+        <h4>Add New Course</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Course Name</label>
+            <input type="text" name="course_name"
+                   class="form-control mb-3" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      class="form-control mb-3"></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Add Course
+            </button>
+        </form>
+
+    </div>
+
+    <h4 class="mt-4">Available Courses</h4>
+
+    <div class="table-responsive bg-white p-3 rounded">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Course Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.id }}</td>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.description }}</td>
+
+                    <td>
+                        <a href="{% url 'edit_course' course.id %}"
+                           class="btn btn-sm btn-primary">Edit</a>
+
+                        <form method="POST"
+                              action="{% url 'delete_course' course.id %}"
+                              style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Delete this course?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No courses available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
