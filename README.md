@@ -53,7 +53,7 @@ git clone https://github.com/varsha-pappula/student-management-system.git
 ### 2. Navigate to the Project Folder
 
 ```bash
-cd StudentManagement
+cd student-management-system
 ```
 
 ### 3. Create a Virtual Environment
@@ -62,10 +62,10 @@ cd StudentManagement
 python -m venv venv
 ```
 
-### 4. Activate the Virtual Environment
+### 4. Activate the Virtual Environment (Windows PowerShell)
 
-```bash
-venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
 ### 5. Install Required Packages
@@ -76,9 +76,18 @@ pip install -r requirements.txt
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the project root and configure your MySQL database credentials and Django secret key.
+Create a `.env` file in the project root and configure the following variables:
 
-### 7. Apply Migrations
+- SECRET_KEY
+- DB_NAME
+- DB_USER
+- DB_PASSWORD
+- DB_HOST
+- DB_PORT
+
+Do not upload your `.env` file to GitHub.
+
+### 7. Apply Database Migrations
 
 ```bash
 python manage.py migrate
@@ -90,7 +99,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+Open the application in your browser:
+
+http://127.0.0.1:8000/
 
 ## Developer
 
